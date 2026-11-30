@@ -27,3 +27,17 @@ node preview.cjs
 在 GitHub 的 Settings → Pages，選擇 Deploy from a branch，來源為 `main`、`/ (root)`。
 
 網站入口：https://dragonsoao.github.io/qianchen-biotech-demo/
+
+## 載入最佳化
+
+網站已預先輸出完整 HTML，訪客不再依序下載多個腳本來重組版面。正式使用的圖片採 WebP，並提供尺寸預留空間；橫向圖集的三張圖會直接載入。
+
+`source/legacy-index.html` 與原有版本腳本保留為編輯來源，正式頁面只載入 `site-v37.css`、`site-v37.js`。
+
+重新輸出及驗證：
+
+```sh
+npm install --prefix .cache/site-tools --no-save --package-lock=false sharp jsdom
+node tools/export-static.cjs
+node tools/check-static.cjs
+```

@@ -1,0 +1,43 @@
+{
+  "images": [
+    {
+      "asset": "hero-v2.png",
+      "originalBytes": 2120674,
+      "bytes": 99752
+    },
+    {
+      "asset": "care-landscape-v20.png",
+      "originalBytes": 1996295,
+      "bytes": 128292
+    },
+    {
+      "asset": "product-cutout-v7.png",
+      "originalBytes": 1614634,
+      "bytes": 158832
+    },
+    {
+      "asset": "ingredient.jpg",
+      "originalBytes": 1633006,
+      "bytes": 213392
+    },
+    {
+      "asset": "family-remade-v36.png",
+      "originalBytes": 2379092,
+      "bytes": 198478
+    },
+    {
+      "asset": "features-remade-v36.png",
+      "originalBytes": 1746751,
+      "bytes": 111150
+    },
+    {
+      "asset": "specs.jpg",
+      "originalBytes": 1063489,
+      "bytes": 163552
+    }
+  ],
+  "before": 12553941,
+  "after": 1073448,
+  "htmlBytes": 12485,
+  "cssBytes": 97302
+}
