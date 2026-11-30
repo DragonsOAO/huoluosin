@@ -1,4 +1,7 @@
 // Only interactions run in the browser; the complete design is already in HTML.
+const intro=document.querySelector('.site-intro-loader');
+intro?.addEventListener('animationend',event=>{if(event.target===intro)intro.remove();});
+setTimeout(()=>intro?.remove(),1100);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
  history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);

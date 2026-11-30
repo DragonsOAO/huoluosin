@@ -16,7 +16,7 @@ for(const relative of ['index.html','dist/index.html']){
  }
  for(const node of document.querySelectorAll('img[src],script[src],link[href]')){
   const value=node.getAttribute('src')||node.getAttribute('href');if(!value||/^https?:/.test(value))continue;
-  assert.ok(fs.existsSync(path.resolve(root,path.dirname(relative),value)),`Missing asset: ${relative} -> ${value}`);
+  assert.ok(fs.existsSync(path.resolve(root,path.dirname(relative),value.split('?')[0])),`Missing asset: ${relative} -> ${value}`);
  }
  assert.ok(document.querySelector('#mobile-site-menu').hidden,'Menu starts closed');
  assert.ok(!document.querySelector('.answers-chapter,.choice-chapter'),'Removed sections must stay removed');
