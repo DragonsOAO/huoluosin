@@ -1,0 +1,20 @@
+const mobileOrderStyle=document.createElement('style');mobileOrderStyle.textContent='@media(max-width:650px){.product-intro .center-heading{order:0}.product-intro .stage-image{order:1}.product-intro .stage-side{order:2}.product-intro .stage-side.right{order:3}.product-intro .stage-footer{order:4}}';document.head.append(mobileOrderStyle);
+document.querySelector('.stage-image img').src='assets/product-cutout-v7.png';
+document.querySelector('.ingredient-image img').src='assets/natto-v7.png';
+document.querySelector('.ingredient-stack article:first-child p').textContent='納豆來源的配方成分。';
+document.querySelector('.ingredient-stack article:nth-child(2) p').textContent='活絡芯中性蛋白酶配方。';
+document.querySelector('.stage-side.right p').innerHTML='納豆激酶、中性蛋白酶、<br>脂肪酶與類角蛋白酶。';
+const loadScreen=document.querySelector('.brand-loader');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finishLoader=()=>{loadScreen.classList.add('finished');setTimeout(()=>loadScreen.remove(),450);};
+if(reducedMotion){finishLoader();}else{setTimeout(finishLoader,1250);}
+setTimeout(()=>loadScreen?.remove(),2200);
+document.querySelectorAll('a[href*="shopee.tw/product/"]').forEach(link=>{link.href='https://shopee.tw/shop/1348814938';});
+document.querySelector('.buy-options article:last-child p').textContent='進入前宸蝦皮賣場，瀏覽全館商品與最新活動。';
+document.querySelector('.buy-options article:last-child .btn').textContent='進入蝦皮賣場';
+const splitIngredients=document.querySelector('.ingredient-stack .split');
+const ingredientArticles=[...splitIngredients.children].map(part=>{const article=document.createElement('article');article.innerHTML=part.innerHTML;return article;});
+splitIngredients.replaceWith(...ingredientArticles);
+document.querySelector('.product-stage').insertAdjacentHTML('afterend','<div class="product-storyline"><span>植物性膠囊</span><span>四種配方成分</span><span>台灣製造</span></div>');
+const compositionStyle=document.createElement('link');compositionStyle.rel='stylesheet';compositionStyle.href='composition-v8.css';document.body.append(compositionStyle);
+const revisionScript=document.createElement('script');revisionScript.src='revision-v9.js';document.body.append(revisionScript);

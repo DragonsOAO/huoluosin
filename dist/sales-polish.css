@@ -1,0 +1,8 @@
+.campaign-image{background-image:linear-gradient(90deg,#f7f4e695,transparent 80%),url('assets/hero-v2.png');background-position:center}
+.campaign{background:#eeecdf;color:#214431}
+.hero-label{border-color:#7b906977;color:#54704c}
+.campaign p{color:#536c50}.hero-product i{color:#8b7954}.campaign h1 span{color:#667e4b}
+.buy-outline{border-color:#44633a;color:#2f5136;background:#faf8ee88}.buy-outline:hover{background:#e5ebdc}
+.campaign-bottom{color:#576d4d}.nav-phone{color:#54704c}
+.campaign .actions{gap:14px}.campaign .eyebrow{color:#718259}
+@media(max-width:650px){.campaign{min-height:650px}.campaign-image{top:0;background-size:cover;background-position:62% center}.campaign:after{inset:0;height:auto;background:#f6f2e74d}.campaign-content{padding-top:65px}.campaign .actions{margin-top:28px}.family-scene{object-position:65% center}.stage-image{height:530px}nav a.nav-phone{display:block;font-size:11px}.campaign-bottom{bottom:22px}}

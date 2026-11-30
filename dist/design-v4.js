@@ -1,0 +1,12 @@
+const shopee=document.createElement('a');shopee.className='social-icon';shopee.href='https://shopee.tw/product/1348814938/43170748724';shopee.target='_blank';shopee.rel='noopener noreferrer';shopee.title='蝦皮購物';shopee.setAttribute('aria-label','蝦皮購物');shopee.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l2 15H3L5 7zm3 0V5a4 4 0 018 0v2h-2V5a2 2 0 00-4 0v2z"/><text x="12" y="18" text-anchor="middle" fill="white" font-size="12" font-family="Arial">S</text></svg>';document.querySelector('.social-dock').children[0].after(shopee);
+document.querySelector('h1').innerHTML='把關心，<br>留在<span>每一天。</span>';
+document.querySelector('.intro').innerHTML='讓健康不再是奢侈品。<br>前宸生技，陪伴你與家人的日常。';
+document.querySelector('.hero-foot').textContent='用心關懷 / 日常陪伴';
+document.querySelector('#product .section-top h2').textContent='把關心，化為日常。';
+document.querySelector('#product .section-top p').textContent='活絡芯 HUO LUO SIN CAPSULES';
+document.querySelector('.product-copy .eyebrow').insertAdjacentHTML('afterend','<div class="product-numbers"><div><strong>30</strong><span>粒／盒</span></div><div><strong>400</strong><span>毫克／粒，含膠囊重</span></div></div>');
+const formulation=document.createElement('section');formulation.className='formulation';formulation.innerHTML='<div class="wrap"><div class="eyebrow">INSIDE THE FORMULA</div><h2>四種配方成分，<br>每一項都清楚呈現。</h2><div class="ingredient-list"><div><span>NATTOKINASE</span><h3>納豆激酶</h3></div><div><span>NEUTRAL PROTEASE</span><h3>中性蛋白酶</h3></div><div><span>LIPASE</span><h3>脂肪酶</h3></div><div><span>KERATINASE</span><h3>類角蛋白酶</h3></div></div></div>';document.querySelector('#product').after(formulation);
+document.querySelector('.shopping h2').textContent='把關心，帶進生活。';
+document.querySelector('.shopping .section-top p').textContent='選擇熟悉的平台，了解最新商品資訊。';
+document.querySelector('.service h2').innerHTML='你的聲音，<br>我們放在心上。';
+document.querySelector('footer .footer-contact').insertAdjacentHTML('beforeend','<a class="back-to-top" href="#">回到頁首</a>');

@@ -1,0 +1,28 @@
+.original-image-chapter .spread-width{grid-template-columns:1fr .9fr;gap:80px}
+.original-image-chapter .collage-main{height:620px;background:#f9f6ef}
+.original-image-chapter .collage-main figure{position:static;height:100%;width:100%;display:flex;align-items:center;justify-content:center}
+.original-image-chapter .collage-main figure img{height:100%;width:100%;object-fit:contain;object-position:center}
+.original-image-chapter .collage-wash{display:none}
+.original-topic-tabs{display:flex;gap:25px;margin:20px 0 34px;border-bottom:1px solid #d8dfcd}
+.original-topic-tabs button{position:relative;appearance:none;border:0;background:none;color:#8c9a80;padding:12px 0 15px;font-family:inherit;font-size:13px;line-height:1.6;cursor:pointer;white-space:nowrap}
+.original-topic-tabs button[aria-selected="true"]{color:#294e35}
+.original-topic-tabs button[aria-selected="true"]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#456843}
+.original-topic-tabs button:focus-visible{outline:2px solid #496b43;outline-offset:4px}
+.original-image-chapter .original-topic-copy h3{font-size:33px;line-height:1.7;margin:0 0 23px}
+.original-image-chapter .original-topic-copy p{max-width:330px;line-height:2.1;color:#6e7e61}
+@media(max-width:950px){.original-image-chapter .spread-width{gap:40px}.original-image-chapter .collage-main{height:530px}.original-image-chapter .original-topic-copy h3{font-size:29px}.original-topic-tabs{gap:18px}}
+@media(max-width:650px){
+ .original-image-chapter{padding:35px 0}
+ .original-image-chapter .spread-width{display:flex;flex-direction:column;gap:20px;position:relative;padding-top:59px}
+ .original-image-chapter .collage-main{height:auto;width:100%;background:#f9f6ef}
+ .original-image-chapter .collage-main figure{height:auto}
+ .original-image-chapter .collage-main figure img{height:auto;max-height:510px;object-fit:contain}
+ .original-image-chapter .collage-bottom{width:100%}
+ .original-image-chapter .collage-prose>.spread-eyebrow{display:none}
+ .original-topic-tabs{position:absolute;top:0;left:0;right:0;margin:0;justify-content:space-between;gap:15px}
+ .original-topic-tabs button{font-size:13px;min-height:44px;padding:10px 0 13px}
+ .original-image-chapter .original-topic-copy h3{font-size:25px;line-height:1.6;margin:0 0 12px}
+ .original-image-chapter .original-topic-copy h3 br{display:none}
+ .original-image-chapter .original-topic-copy p{font-size:13px;line-height:1.9;max-width:none}
+ .original-image-chapter .collage-prose a{margin-top:10px}
+}

@@ -1,0 +1,61 @@
+// Keep the supplied positioning separate from unprovided clinical outcome data.
+const spread=document.querySelector('.editorial-spread');
+const responsiveStyles=document.createElement('link');responsiveStyles.rel='stylesheet';responsiveStyles.href='responsive-v26.css';queueMicrotask(()=>document.body.append(responsiveStyles));
+queueMicrotask(()=>{const footerStyle=document.createElement('link');footerStyle.rel='stylesheet';footerStyle.href='footer-v29.css';document.body.append(footerStyle);});
+queueMicrotask(()=>{const mobileStyle=document.createElement('link');mobileStyle.rel='stylesheet';mobileStyle.href='mobile-v32.css';document.body.append(mobileStyle);});
+queueMicrotask(()=>{const originalImages=document.createElement('script');originalImages.src='original-images-v34.js';document.body.append(originalImages);});
+document.querySelector('.campaign-content p').classList.add('hero-desktop-description');
+document.querySelector('.campaign-content p').insertAdjacentHTML('afterend','<p class="hero-mobile-description">前宸生技，陪伴你與家人的日常保養。</p>');
+const introNav=document.querySelector('nav .nav-buy');introNav.href='#story';introNav.textContent='認識活絡芯';
+const siteHeader=document.querySelector('body>header');
+siteHeader.insertAdjacentHTML('beforeend','<button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-site-menu"><span>選單</span><i aria-hidden="true"></i></button><div class="mobile-site-menu" id="mobile-site-menu" hidden><a href="#story">品牌心意</a><a href="#product">認識活絡芯</a><a href="#formula">配方介紹</a><a href="#details">商品規格</a><a href="#buy">聯絡前宸</a><a class="mobile-menu-phone" href="tel:0423238058">電話諮詢 <span>04-23238058</span></a></div>');
+const menuToggle=siteHeader.querySelector('.mobile-menu-toggle'),mobileMenu=siteHeader.querySelector('.mobile-site-menu');
+function closeMobileMenu(){mobileMenu.hidden=true;menuToggle.setAttribute('aria-expanded','false');}
+menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';mobileMenu.hidden=!open;menuToggle.setAttribute('aria-expanded',String(open));});
+mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMobileMenu));
+document.addEventListener('click',event=>{if(!siteHeader.contains(event.target))closeMobileMenu();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!mobileMenu.hidden){closeMobileMenu();menuToggle.focus();}});
+matchMedia('(max-width:650px)').addEventListener('change',closeMobileMenu);
+document.querySelector('.answers-grid details:first-child p').textContent='購物連結準備中。歡迎透過電話或官方 Instagram 詢問商品與購買資訊。';
+document.querySelector('.choice-heading h2').innerHTML='先聊聊，或直接選購。<br><span>都由你決定。</span>';
+document.querySelectorAll('.choice-line').forEach(node=>node.remove());
+document.querySelectorAll('.choice-stores a').forEach(link=>{link.removeAttribute('href');link.removeAttribute('target');link.setAttribute('data-link-pending','');link.setAttribute('aria-disabled','true');link.title='購物連結暫未開放';});
+document.querySelector('.choice-stores a:first-child b').textContent='進入商城';
+document.querySelector('.choice-stores a:last-child b').textContent='進入賣場';
+document.querySelector('.answers-grid details:last-child p').innerHTML='商品與購買問題，請致電 <a href="tel:0423238058">04-23238058</a>，或私訊 <a href="https://www.instagram.com/qianchenbiotech/" target="_blank" rel="noopener noreferrer">官方 Instagram</a>。';
+document.querySelector('.answers-grid details:nth-child(2)').innerHTML='<summary>哪些人食用前要先留意？<span aria-hidden="true">＋</span></summary><p>孕婦、哺乳婦女、手術前後及剛中風患者請勿食用。有凝血功能問題或服用抗凝血藥物者，請先諮詢醫師；對大豆過敏者不適用。</p>';
+document.querySelector('footer .footer-top').innerHTML='<div class="footer-brand"><img src="assets/logo.png" alt="前宸生技有限公司"><p>用心關懷，日常陪伴。</p></div><div class="footer-info"><h3>聯絡前宸</h3><a class="footer-phone" href="tel:0423238058">04-23238058</a><p>前宸生技有限公司<br>臺中市南區信義南街 75 號<br>統一編號 60615239</p></div><div class="footer-menu"><h3>官方社群</h3><a href="https://www.instagram.com/qianchenbiotech/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a class="footer-back" href="#top">回到頁首 <span aria-hidden="true">↑</span></a></div>';
+document.querySelector('.footer-back').insertAdjacentHTML('beforebegin','<a data-link-pending aria-disabled="true" title="連結暫未開放">蝦皮官方賣場</a><a data-link-pending aria-disabled="true" title="連結暫未開放">Facebook</a><a data-link-pending aria-disabled="true" title="連結暫未開放">LINE</a>');
+document.querySelector('.footer-bottom').innerHTML='<span>© 2026 前宸生技有限公司</span><span>QIANCHEN BIOTECH</span>';
+const brandFooter=document.querySelector('footer');brandFooter.className='brand-footer';
+brandFooter.innerHTML='<div class="container"><div class="brand-footer-head"><div><img src="assets/logo.png" alt="前宸生技有限公司"><p>用心關懷，日常陪伴。</p></div><a class="footer-return" href="#top" aria-label="回到頁首">回到頁首 <span aria-hidden="true">↑</span></a></div><div class="brand-footer-body"><div class="brand-footer-contact"><span class="footer-label">聯絡前宸</span><a href="tel:0423238058">04-23238058</a><p>前宸生技有限公司<br>臺中市南區信義南街 75 號<span>統一編號 60615239</span></p></div><div class="brand-footer-social"><span class="footer-label">與我們保持連結</span><div class="footer-social-grid"><a href="https://www.instagram.com/qianchenbiotech/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><b aria-hidden="true">↗</b></a><span class="footer-social-item" aria-disabled="true" title="連結暫未開放">蝦皮購物 <small>SHOPEE</small></span><span class="footer-social-item" aria-disabled="true" title="連結暫未開放">Facebook <small>FACEBOOK</small></span><span class="footer-social-item" aria-disabled="true" title="連結暫未開放">LINE <small>LINE</small></span></div></div></div><div class="brand-footer-base"><span>© 2026 前宸生技有限公司</span><span>QIANCHEN BIOTECH</span></div></div>';
+brandFooter.querySelector('.brand-footer-head p').remove();
+queueMicrotask(()=>{
+  document.querySelectorAll('.answers-chapter,.choice-chapter').forEach(section=>section.remove());
+  brandFooter.id='buy';
+});
+document.querySelectorAll('.answers-chapter svg,.choice-chapter svg,footer svg').forEach(icon=>icon.remove());
+document.querySelectorAll('.choice-stores .store-emblem').forEach(emblem=>emblem.remove());
+const footerSocials=[['ig','Instagram'],['shop','蝦皮購物'],['fb','Facebook'],['line','LINE']];
+brandFooter.querySelectorAll('.footer-social-grid>*').forEach((item,index)=>{
+  const [icon,label]=footerSocials[index];
+  item.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg><span>'+label+'</span><b aria-hidden="true">↗</b>';
+});
+spread.querySelector('.collage-vertical').innerHTML='循環保養<br>活絡芯';
+spread.querySelector('.spread-caution').insertAdjacentHTML('beforeend','<aside class="insurance-aside"><span>產品責任險</span><p>本產品已投保三千萬元產品責任險。</p><small>投保金額不等同理賠金額。</small></aside>');
+spread.querySelector('.collage-prose').innerHTML='<span class="spread-eyebrow">活絡芯・四種酵素複方</span><h3>為日常循環，<br>多一份照顧。</h3><p class="formula-lead">納豆激酶 × 複方酵素</p><p>納豆激酶搭配中性蛋白酶、脂肪酶與類角蛋白酶，主打循環保養與日常機能調理。</p><a href="#buy">致電了解活絡芯 <span aria-hidden="true">↓</span></a>';
+spread.querySelector('.collage-prose a').addEventListener('click',event=>{
+  event.preventDefault();
+  document.querySelector('#buy').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+});
+spread.querySelector('.collage-details').remove();
+spread.querySelector('.spread-formula').remove();
+spread.querySelector('figcaption').remove();
+document.querySelector('.choice-phone svg')?.remove();
+const layoutFix=document.createElement('link');layoutFix.rel='stylesheet';layoutFix.href='layout-v21.css';document.body.append(layoutFix);
+const focusStyle=document.createElement('style');focusStyle.textContent='.collage-bottom{display:block;margin-top:65px;margin-left:29%}.collage-prose{max-width:650px}.collage-prose h3{font:500 30px/1.65 serif;margin-bottom:25px}.purchase-reasons{margin:0 0 20px}.purchase-reasons>div{display:grid;grid-template-columns:85px 1fr;gap:22px;padding:18px 0;border-top:1px solid #dce2d3;font-size:14px;line-height:1.9}.purchase-reasons dt{color:#6d805b}.purchase-reasons dd{margin:0;color:#465741}.choice-phone a{gap:12px}#buy{scroll-margin-top:100px}@media(max-width:650px){.collage-bottom{margin-left:0;margin-top:48px}.collage-prose h3{font-size:25px}.purchase-reasons>div{grid-template-columns:70px 1fr;gap:15px;font-size:13px}}';document.body.append(focusStyle);
+spread.querySelector('.spread-family').remove();
+const storyArt=document.querySelector('.story-art');
+storyArt.innerHTML='<div class="care-poster-frame"><img class="care-story-poster" src="assets/care-landscape-v20.png" alt="活絡芯宣傳主張：循環保養、日常調理；長者與照護者相伴的生活情境" loading="lazy"></div><div class="care-poster-caption"><span>活絡芯 · 日常循環保養</span><span>CARE FOR EVERY DAY</span></div>';
+const storyStyle=document.createElement('style');storyStyle.textContent='.story-layout{align-items:center;grid-template-columns:.85fr 1.15fr;gap:70px}.story-art{position:relative;isolation:isolate;padding:22px 0 0 22px!important}.story-art:before{display:block!important;content:"";position:absolute;inset:0 32px 65px 0;background:#e7ecdf;z-index:-1;transform:none;border-radius:0}.care-poster-frame{overflow:hidden;box-shadow:0 18px 45px #253c2420;border-radius:2px}.care-story-poster{display:block;width:100%;height:auto;content:normal;max-height:none}.care-poster-caption{display:flex;justify-content:space-between;gap:15px;padding:18px 0;font-size:11px;letter-spacing:.08em;color:#70825e}.care-poster-caption span:last-child{font:9px Georgia,serif;letter-spacing:.13em}@media(max-width:650px){.story-layout{grid-template-columns:1fr;gap:30px}.story-art{padding:15px 0 0 15px!important}.care-poster-caption{font-size:10px}.care-poster-caption span:last-child{font-size:8px}}';document.body.append(storyStyle);
+const style=document.createElement('style');style.textContent='.spread-formula:before{background:radial-gradient(ellipse at 58% 45%,#53724b55,transparent 65%)}.formula-core{position:absolute;left:37%;top:80px;width:42%;height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e9e4c6}.formula-core>span{font:10px Georgia;letter-spacing:.3em;color:#aab993}.formula-core strong{font:400 36px/1.55 serif;letter-spacing:.13em;margin-top:25px}.collage-prose a{display:inline-block;color:#34573c;font-size:13px;padding:12px 0;border-bottom:1px solid #97a78c;text-decoration:none}.spread-family{height:auto;background:#f7f1e6}.spread-family>img{position:static;width:min(680px,100%);height:auto;display:block;margin:auto;object-fit:contain}.spread-family:before{display:none}@media(max-width:650px){.formula-core{left:10%;top:25px;width:80%;height:290px}.formula-core strong{font-size:29px}.spread-family{height:auto}}';document.body.append(style);

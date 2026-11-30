@@ -1,0 +1,98 @@
+/* Explicit breakpoints for the final sections, without clipping page overflow. */
+html{scroll-padding-top:100px}
+body>header .brand{flex-shrink:0}
+body>header nav{min-width:0}
+body>header nav a{white-space:nowrap}
+.container,.spread-width,.chapter-width{max-width:1160px}
+.story-layout>*,.spread-width>*,.choice-stores>a>div,.spread-spec-body>*{min-width:0}
+img{max-width:100%}
+.choice-stores>a .store-emblem{flex-shrink:0}
+.social-icon{flex-shrink:0}
+.insurance-note{display:block;margin-top:5px;font-size:11px;line-height:1.8;color:#859176}
+.insurance-aside{margin-top:25px;padding:18px 0 0;border-top:1px solid #dce2d3}
+.insurance-aside>span{font-size:12px;letter-spacing:.08em;color:#6c8158}
+.spread-caution .insurance-aside p{margin:8px 0 4px;color:#536c46;font-size:13px;line-height:1.9}
+.insurance-aside small{font-size:10px;line-height:1.8;color:#94a082}
+footer .footer-pending{font-size:13px;line-height:1.8;color:#a8bc9e}
+@media(min-width:651px) and (max-width:1000px){
+ body>header{padding:0 28px;gap:20px}
+ body>header .brand img{width:200px}
+ body>header nav{gap:18px;font-size:12px}
+ body>header nav .nav-phone{display:none}
+ body>header nav a.nav-buy{padding:10px 15px}
+ .story.section .story-layout{grid-template-columns:1fr;gap:40px;max-width:760px}
+ .story .story-copy{max-width:620px}
+ .story .story-art{width:100%;max-width:690px;margin:auto}
+ .spread-collage .spread-width{gap:35px}
+ .spread-spec .spread-spec-heading{flex-wrap:wrap;gap:15px 25px}
+ .spread-spec .spread-spec-heading p{margin:0;width:100%}
+ .spread-spec .spread-spec-body{gap:35px}
+ .choice-stores{grid-template-columns:1fr}
+ footer .footer-top{grid-template-columns:1fr 1fr;gap:35px}
+ footer .footer-brand{grid-column:1/-1}
+ .product-intro>.container{gap:0 40px}
+ .product-intro .stage-image{height:530px}
+}
+@media(max-width:650px){
+ html{scroll-padding-top:82px}
+ body>header{height:76px;padding:0 18px;display:flex;justify-content:space-between;gap:12px}
+ body>header .brand img{width:clamp(145px,43vw,185px);max-width:100%}
+ body>header nav{display:flex;gap:0;flex-shrink:0}
+ body>header nav a.nav-phone{display:none}
+ body>header nav a.nav-buy{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;font-size:12px;letter-spacing:0;white-space:nowrap}
+ .campaign .hero-label{display:inline-block;font-size:10px;letter-spacing:.03em;line-height:1.8;max-width:100%}
+ .campaign h1{font-size:clamp(34px,9.6vw,48px);line-height:1.55;letter-spacing:.04em}
+ .campaign .campaign-content p{font-size:13px;line-height:2;max-width:100%;overflow-wrap:anywhere}
+ .campaign .hero-product{font-size:20px}
+ .campaign .hero-product i{font-size:10px}
+ .campaign .actions a{min-height:44px}
+ .campaign .actions{flex-direction:column;align-items:flex-start;gap:12px}
+ .campaign .campaign-bottom{max-width:calc(100% - 80px)}
+ .story.section{padding:65px 0}
+ .story .story-copy h2{font-size:clamp(28px,8vw,34px)}
+ .story .story-copy p{font-size:13px;line-height:2.1}
+ .story .care-poster-caption{flex-wrap:wrap;gap:6px 15px;line-height:1.7}
+ .product-intro .stage-image{height:420px;min-height:0}
+ .product-intro .stage-side{min-width:0}
+ .product-intro .thin-label{font-size:16px}
+ .product-intro .stage-side p{font-size:12px;overflow-wrap:anywhere}
+ .stage-footer{gap:12px;flex-wrap:wrap}
+ .spread-spec .spread-spec-heading h2{font-size:clamp(21px,6vw,26px)!important}
+ .spread-spec dl>div{grid-template-columns:64px minmax(0,1fr)}
+ .spread-spec dd{overflow-wrap:anywhere}
+ .answers-grid{grid-template-columns:1fr;gap:0}
+ .answers-grid summary{min-height:64px;font-size:14px;gap:15px}
+ .answers-grid summary>span{flex-shrink:0}
+ .choice-heading h2{font-size:clamp(24px,7vw,32px)!important;line-height:1.75!important}
+ .choice-phone{grid-template-columns:1fr!important}
+ .choice-phone a{display:flex!important;align-items:flex-start!important;grid-template-columns:none!important}
+ .choice-phone strong{font-size:clamp(27px,8vw,34px)!important}
+ .choice-phone h3{font-size:22px!important;letter-spacing:0}
+ .choice-stores{grid-template-columns:1fr}
+ .choice-stores>a{gap:14px;padding:22px 18px;flex-wrap:wrap}
+ .choice-stores a>div>span{font-size:19px}
+ .choice-stores .store-emblem{width:36px;height:36px;font-size:24px}
+ .choice-stores b{font-size:11px}
+ .social-dock{top:auto;bottom:18px;right:6px;transform:none;padding:5px;gap:5px}
+ .social-dock .social-icon{width:32px;height:32px;min-width:32px}
+ .social-dock .social-icon svg{width:17px;height:17px}
+ footer .footer-top{gap:30px 15px}
+ footer .footer-menu a{min-height:40px;align-items:center}
+ footer .footer-menu{gap:8px}
+ footer .footer-pending{font-size:12px;line-height:2.4}
+ footer .footer-info p{overflow-wrap:anywhere}
+ footer .footer-bottom{padding-right:42px}
+ #story,#product,#formula,#details,#buy{scroll-margin-top:82px}
+}
+@media(max-width:360px){
+ .container,.chapter-width,.spread-width{width:calc(100% - 36px)}
+ body>header{padding:0 14px;gap:8px}
+ body>header .brand img{width:142px}
+ body>header nav a.nav-buy{font-size:11px;padding:8px 9px}
+ .campaign .actions{gap:18px}
+ .campaign .hero-discover{padding:12px 18px;gap:18px}
+ footer .footer-top{grid-template-columns:1fr}
+ footer .footer-brand{grid-column:auto}
+ footer .footer-menu{gap:8px}
+ .choice-stores b{margin-left:50px}
+}

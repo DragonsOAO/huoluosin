@@ -1,0 +1,28 @@
+.original-gallery{background:#f7f6f0;padding:65px 0 60px}
+.original-gallery-wrap{width:min(1160px,calc(100% - 100px));margin:auto}
+.original-gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:30px}
+.editorial-spread .original-gallery-heading h2{font-size:30px!important;line-height:1.6!important;margin:12px 0 0!important;letter-spacing:.05em!important}
+.gallery-swipe-hint{display:none}
+.original-gallery-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.original-gallery-item{margin:0;min-width:0}
+.original-gallery-item figcaption{display:flex;align-items:center;gap:15px;padding:0 0 15px;border-bottom:1px solid #cfd8c4;margin-bottom:18px}
+.original-gallery-item figcaption>span{font:italic 17px Georgia,serif;color:#8d9b7d}
+.original-gallery-item h3{font-size:17px;font-weight:400;letter-spacing:.08em;margin:0;color:#375439}
+.original-gallery-item img{width:100%;height:535px;display:block;object-fit:contain;object-position:top;background:#fffdf9}
+.original-gallery-track:focus-visible{outline:2px solid #718666;outline-offset:6px}
+@media(max-width:1000px){.original-gallery-wrap{width:calc(100% - 60px)}.original-gallery-track{gap:18px}.original-gallery-item img{height:440px}}
+@media(max-width:650px){
+ .original-gallery{padding:32px 0 30px;overflow:hidden}
+ .original-gallery-wrap{width:100%;margin:0}
+ .original-gallery-heading{display:block;margin:0 22px 22px}
+ .editorial-spread .original-gallery-heading h2{font-size:25px!important;margin:8px 0 0!important;line-height:1.5!important}
+ .gallery-swipe-hint{display:block;font-size:10px;color:#758767;margin-top:13px;letter-spacing:.04em}
+ .original-gallery-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;padding:0 22px 15px;scrollbar-width:thin;scrollbar-color:#a6b498 transparent;overscroll-behavior-x:contain}
+ .original-gallery-item{flex:0 0 85%;scroll-snap-align:start}
+ .original-gallery-item figcaption{margin-bottom:12px;padding-bottom:12px;gap:12px}
+ .original-gallery-item h3{font-size:15px}
+ .original-gallery-item img{height:440px;background:#fffdf9}
+}
+@media(max-width:360px){.original-gallery-item img{height:385px}}
+/* Match all three visible image edges to the first natto poster's ratio. */
+.original-gallery .original-gallery-item img{width:100%;height:auto;aspect-ratio:1761/2380;object-fit:cover;object-position:center;max-height:none}
