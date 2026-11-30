@@ -20,4 +20,10 @@ node preview.cjs
 
 目前只有 Instagram 對外連結啟用；其他社群與購物入口暫不導出。電話連結與頁內導覽可正常使用。
 
-本儲存庫為 Demo 原始檔；推送檔案不代表已啟用網站部署。
+## GitHub Pages
+
+根目錄的 `index.html` 會導向 `dist/` 網站，圖片與樣式皆使用相對路徑。
+
+在 GitHub 的 Settings → Pages，選擇 Deploy from a branch，來源為 `main`、`/ (root)`。
+
+網站入口：https://dragonsoao.github.io/qianchen-biotech-demo/
