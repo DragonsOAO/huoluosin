@@ -1,0 +1,57 @@
+{
+  "method": "Static delivered asset bytes; not browser timing or field Core Web Vitals",
+  "gallery": [
+    {
+      "before": 161220,
+      "thumbnail": 2930,
+      "mobile": 32636
+    },
+    {
+      "before": 218462,
+      "thumbnail": 3814,
+      "mobile": 55040
+    },
+    {
+      "before": 272718,
+      "thumbnail": 5824,
+      "mobile": 68196
+    },
+    {
+      "before": 245532,
+      "thumbnail": 5824,
+      "mobile": 64840
+    },
+    {
+      "before": 253710,
+      "thumbnail": 7074,
+      "mobile": 69802
+    },
+    {
+      "before": 246708,
+      "thumbnail": 5864,
+      "mobile": 67420
+    },
+    {
+      "before": 180884,
+      "thumbnail": 3690,
+      "mobile": 49948
+    }
+  ],
+  "longImages": [
+    {
+      "before": 531694,
+      "mobile": 208118,
+      "desktop": 398870
+    },
+    {
+      "before": 566470,
+      "mobile": 215072,
+      "desktop": 420108
+    },
+    {
+      "before": 489882,
+      "mobile": 195486,
+      "desktop": 369364
+    }
+  ]
+}

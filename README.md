@@ -32,12 +32,14 @@ Instagram、LINE、蝦皮與 Facebook 官方連結已啟用，設定集中於 `s
 
 網站已預先輸出完整 HTML，訪客不再依序下載多個腳本來重組版面。正式使用的圖片採 WebP，並提供尺寸預留空間；橫向圖集的三張圖會直接載入。
 
-`source/legacy-index.html` 與原有版本腳本保留為編輯來源，正式頁面只載入 `site-v37.css`、`site-v37.js`。
+目前為商品詳情頁：七張可切換商品圖、品牌影片預留封面、加長圖文介紹、精簡頁尾。手機版隱藏選單與品牌長文，產品特色單行排列；懸浮社群欄位於右下角垂直排列。
+
+`source/sales-shell.html` 保留網站原始結構，`tools/export-sales-insert.cjs` 輸出目前版型，`tools/optimize-sales.cjs` 產生響應式 WebP、縮圖與骨架動畫。`output/product-info-v60/manifest.json` 和 `output/sales-long-v58/manifest.json` 定義新增圖片。其他 `output/` 設計原圖保留於本機。
 
 重新輸出及驗證：
 
 ```sh
 npm install --prefix .cache/site-tools --no-save --package-lock=false sharp jsdom
-node tools/export-static.cjs
-node tools/check-static.cjs
+node tools/export-sales-insert.cjs
+node tools/check-sales-page.cjs
 ```

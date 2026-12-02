@@ -1,0 +1,20 @@
+[
+  {
+    "asset": "sales-extended-v58-01-introduction.webp",
+    "width": 1200,
+    "height": 3600,
+    "name": "01-introduction"
+  },
+  {
+    "asset": "sales-extended-v58-02-formula.webp",
+    "width": 1200,
+    "height": 3600,
+    "name": "02-formula"
+  },
+  {
+    "asset": "sales-extended-v58-03-routine.webp",
+    "width": 1200,
+    "height": 3600,
+    "name": "03-routine"
+  }
+]

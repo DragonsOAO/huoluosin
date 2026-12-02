@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "gallery-info-specifications-v60.webp",
+    "label": "產品規格與營養標示",
+    "width": 1200,
+    "height": 1200
+  },
+  {
+    "asset": "gallery-info-routine-v60.webp",
+    "label": "日常保養步驟",
+    "width": 1200,
+    "height": 1200
+  },
+  {
+    "asset": "gallery-info-quality-v60.webp",
+    "label": "配方與產品特色",
+    "width": 1200,
+    "height": 1200
+  },
+  {
+    "asset": "gallery-info-usage-v60.webp",
+    "label": "日常食用指南",
+    "width": 1200,
+    "height": 1200
+  }
+]
