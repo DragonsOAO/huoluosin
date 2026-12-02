@@ -6,6 +6,10 @@ const root=path.resolve(__dirname,'..');
 (async()=>{
  const doc=new JSDOM(await fs.readFile(path.join(root,'source/sales-shell.html'),'utf8')).window.document;
  doc.title='前宸生技｜活絡芯';
+ for(const [file,size] of [['favicon-v77.png',32],['apple-touch-icon-v77.png',180]])await sharp(path.join(root,'dist/assets/logo.png')).extract({left:0,top:0,width:78,height:101}).resize(size,size,{fit:'contain',background:{r:255,g:255,b:255,alpha:0}}).png().toFile(path.join(root,'dist/assets',file));
+ doc.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(node=>node.remove());
+ const favicon=doc.createElement('link');favicon.rel='icon';favicon.type='image/png';favicon.setAttribute('sizes','32x32');favicon.href='assets/favicon-v77.png';doc.head.append(favicon);
+ const touchIcon=doc.createElement('link');touchIcon.rel='apple-touch-icon';touchIcon.setAttribute('sizes','180x180');touchIcon.href='assets/apple-touch-icon-v77.png';doc.head.append(touchIcon);
  doc.querySelector('meta[name="description"]').setAttribute('content','前宸生技活絡芯商品介紹，認識四種酵素複方、植物性膠囊、食用方式與產品規格，透過 LINE 諮詢或前往蝦皮購買。');
  await sharp(path.join(root,'dist/assets/editorial-product-v14.png')).resize({width:1600,withoutEnlargement:true}).webp({quality:90}).toFile(path.join(root,'dist/assets/product-hero-v47.webp'));
  doc.querySelector('.campaign-image').style.backgroundImage="url('assets/product-hero-v47.webp')";
