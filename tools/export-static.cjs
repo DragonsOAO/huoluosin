@@ -15,6 +15,21 @@ async function main(){
  await new Promise((resolve,reject)=>{let tries=0;const check=()=>{if(document.querySelectorAll('.original-gallery-item').length===3&&document.querySelector('.brand-footer'))return resolve();if(++tries>150)return reject(new Error('Final design did not render: '+errors.join('; ')));setTimeout(check,20);};check();});
  await new Promise(resolve=>setTimeout(resolve,60));
  if(errors.length)throw new Error(errors.join('\n'));
+ // Official destinations are enabled only after the historical draft transforms finish.
+ dom.window.eval('externalLinkObserver.disconnect()');
+ const socialLinks=JSON.parse(await fs.readFile(path.join(root,'source/social-links.json'),'utf8'));
+ function enableSocial(node,key,label){
+  const link=node.tagName==='A'?node:document.createElement('a');
+  if(link!==node){for(const attr of node.attributes)link.setAttribute(attr.name,attr.value);link.innerHTML=node.innerHTML;node.replaceWith(link);}
+  for(const attr of ['data-pending','data-link-pending','aria-disabled','type'])link.removeAttribute(attr);
+  link.href=socialLinks[key];link.target='_blank';link.rel='noopener noreferrer';link.title=label;link.setAttribute('aria-label',label);
+ }
+ const socialLabels={ig:'Instagram',shop:'蝦皮購物',fb:'Facebook',line:'LINE'};
+ for(const [key,label] of Object.entries(socialLabels)){
+  const node=document.querySelector('.social-dock [data-icon="'+key+'"]');if(node)enableSocial(node,key,label);
+ }
+ const footerSocialOrder=['ig','shop','fb','line'];
+ document.querySelectorAll('.footer-social-grid>*').forEach((node,index)=>{const key=footerSocialOrder[index];enableSocial(node,key,socialLabels[key]);});
  const rules=[];
  for(const node of document.querySelectorAll('link[rel="stylesheet"],style')){
   if(node.tagName==='STYLE')rules.push(node.textContent);
@@ -45,7 +60,7 @@ async function main(){
  css+='\n.site-intro-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#fafbf7;animation:intro-dismiss .45s ease 1.25s forwards}.site-intro-loader .loader-inner{width:min(340px,70vw);text-align:center}.site-intro-loader img{display:block;width:100%;height:auto;animation:logoReveal 1s ease both}.site-intro-loader .loader-track{height:2px;width:65%;margin:35px auto 0;background:#e1e7da;overflow:hidden}.site-intro-loader .loader-track:after{content:"";display:block;width:100%;height:100%;background:#396e45;transform-origin:left;animation:progressFill 1s ease both}.site-intro-loader .loader-caption{font-size:10px;color:#8c9b80;letter-spacing:.22em;margin-top:20px}@keyframes intro-dismiss{to{opacity:0;visibility:hidden;pointer-events:none}}@media(prefers-reduced-motion:reduce){.site-intro-loader{display:none}.site-intro-loader img,.site-intro-loader .loader-track:after{animation:none}}\n';
  await fs.writeFile(path.join(dist,'site-v37.css'),css);
  const fonts='https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=optional';
- document.head.insertAdjacentHTML('beforeend','<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+fonts.replaceAll('&','&amp;')+'"><link rel="stylesheet" href="site-v37.css?v=39"><link rel="preload" as="image" href="assets/hero-v2-fast.webp" fetchpriority="high"><script src="site-v37.js?v=39" defer></script>');
+ document.head.insertAdjacentHTML('beforeend','<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+fonts.replaceAll('&','&amp;')+'"><link rel="stylesheet" href="site-v37.css?v=40"><link rel="preload" as="image" href="assets/hero-v2-fast.webp" fetchpriority="high"><script src="site-v37.js?v=40" defer></script>');
  const html='<!doctype html>\n'+document.documentElement.outerHTML;
  await fs.writeFile(path.join(dist,'index.html'),html);
  // The repository root serves the same page directly; no redirect round trip.

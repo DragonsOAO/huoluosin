@@ -18,11 +18,11 @@ node preview.cjs
 - `preview.cjs`：本機預覽伺服器。
 - `image-prompts-v36.md`：最近兩張宣傳圖片的製作提示詞。
 
-目前只有 Instagram 對外連結啟用；其他社群與購物入口暫不導出。電話連結與頁內導覽可正常使用。
+Instagram、LINE、蝦皮與 Facebook 官方連結已啟用，設定集中於 `source/social-links.json`。電話連結與頁內導覽可正常使用。
 
 ## GitHub Pages
 
-根目錄的 `index.html` 會導向 `dist/` 網站，圖片與樣式皆使用相對路徑。
+根目錄的 `index.html` 直接呈現網站，`dist/index.html` 同時提供本機預覽，圖片與樣式皆使用相對路徑。
 
 在 GitHub 的 Settings → Pages，選擇 Deploy from a branch，來源為 `main`、`/ (root)`。
 
