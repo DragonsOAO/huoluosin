@@ -5,6 +5,8 @@ const sharp=require('../.cache/site-tools/node_modules/sharp');
 const root=path.resolve(__dirname,'..');
 (async()=>{
  const doc=new JSDOM(await fs.readFile(path.join(root,'source/sales-shell.html'),'utf8')).window.document;
+ doc.title='前宸生技｜活絡芯';
+ doc.querySelector('meta[name="description"]').setAttribute('content','前宸生技活絡芯商品介紹，認識四種酵素複方、植物性膠囊、食用方式與產品規格，透過 LINE 諮詢或前往蝦皮購買。');
  await sharp(path.join(root,'dist/assets/editorial-product-v14.png')).resize({width:1600,withoutEnlargement:true}).webp({quality:90}).toFile(path.join(root,'dist/assets/product-hero-v47.webp'));
  doc.querySelector('.campaign-image').style.backgroundImage="url('assets/product-hero-v47.webp')";
  doc.querySelector('.campaign-image').setAttribute('aria-label','活絡芯紅盒產品、膠囊與溫水，搭配暖白自然光背景');
