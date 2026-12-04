@@ -2,6 +2,26 @@
   "method": "Static delivered asset bytes; not browser timing or field Core Web Vitals",
   "gallery": [
     {
+      "before": 196002,
+      "thumbnail": 5794,
+      "mobile": 61958
+    },
+    {
+      "before": 245532,
+      "thumbnail": 5824,
+      "mobile": 64840
+    },
+    {
+      "before": 210896,
+      "thumbnail": 7090,
+      "mobile": 68786
+    },
+    {
+      "before": 211262,
+      "thumbnail": 5834,
+      "mobile": 66026
+    },
+    {
       "before": 161220,
       "thumbnail": 2930,
       "mobile": 32636
@@ -12,26 +32,6 @@
       "mobile": 55040
     },
     {
-      "before": 210844,
-      "thumbnail": 5846,
-      "mobile": 63496
-    },
-    {
-      "before": 245532,
-      "thumbnail": 5824,
-      "mobile": 64840
-    },
-    {
-      "before": 253710,
-      "thumbnail": 7074,
-      "mobile": 69802
-    },
-    {
-      "before": 211262,
-      "thumbnail": 5834,
-      "mobile": 66026
-    },
-    {
       "before": 180884,
       "thumbnail": 3690,
       "mobile": 49948
@@ -39,19 +39,19 @@
   ],
   "longImages": [
     {
-      "before": 531694,
-      "mobile": 208118,
-      "desktop": 398870
+      "before": 666042,
+      "mobile": 210460,
+      "desktop": 414414
     },
     {
-      "before": 532904,
-      "mobile": 209778,
-      "desktop": 405706
+      "before": 622486,
+      "mobile": 194966,
+      "desktop": 389416
     },
     {
-      "before": 464358,
-      "mobile": 190828,
-      "desktop": 360372
+      "before": 621676,
+      "mobile": 191736,
+      "desktop": 385990
     }
   ]
 }
