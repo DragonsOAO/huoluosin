@@ -86,7 +86,8 @@ const root=path.resolve(__dirname,'..');
   const repairedPosters=['日常保養介紹_原圖包裝.png','單一配方_原圖包裝.png','日常保養規格_原圖包裝.png'];
   for(const [i,part] of extended.entries()){
    part.asset=part.asset.replace(/-v\d+-/,'-v94-');
-   const input=path.join(root,'output/package-photo-v94',repairedPosters[i]);
+   if(i===2)part.asset=part.asset.replace('-v94-','-v97-');
+   const input=i===2?path.join(root,'output/company-name-v97/日常保養規格_公司名更正.png'):path.join(root,'output/package-photo-v94',repairedPosters[i]);
    const metadata=await sharp(input).metadata();part.width=metadata.width;part.height=metadata.height;
    await sharp(input).webp({quality:94,effort:5}).toFile(path.join(root,'dist/assets',part.asset));
   }
